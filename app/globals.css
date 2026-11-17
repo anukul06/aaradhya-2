@@ -484,6 +484,13 @@ section[id] { scroll-margin-top: 100px; }
   border-radius: 0;
 }
 .form-fields select { appearance: auto; }
+.phone-field { display: grid; align-content: start; gap: 6px; }
+.phone-controls {
+  display: grid;
+  grid-template-columns: minmax(0, min(44%, 8.75rem)) minmax(0, 1fr);
+  gap: 8px;
+}
+.phone-field label:last-child:not(:first-child) { margin-top: 6px; }
 .form-fields textarea { resize: vertical; }
 .field-wide { grid-column: 1 / -1; }
 .contact-form .form-error { color: #8b1833; margin-bottom: 12px; }
