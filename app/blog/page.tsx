@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-      <Navbar />
+      <Navbar overlay />
       <PageTransition>
         <BlogPageClient />
         <Footer />

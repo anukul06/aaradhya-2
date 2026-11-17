@@ -29,7 +29,7 @@ const values = [
 
 export default function AboutPageClient() {
   return (
-    <main className="bg-white">
+    <main id="main-content" className="bg-white">
       {/* Hero Banner */}
       <section className="relative h-[50vh] min-h-[350px] overflow-hidden">
         <Image
@@ -45,7 +45,7 @@ export default function AboutPageClient() {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7 }}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto"
+          className="legacy-hero-copy absolute inset-0 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto"
         >
           <span className="text-amber-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-3">
             Our Story

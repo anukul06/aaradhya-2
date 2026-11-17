@@ -36,7 +36,7 @@ const collections = [
 
 export default function HolidayPage() {
   return (
-    <PageShell>
+    <PageShell overlayHeader>
       <PageHero label="Tailor-made holidays" title="Find your next escape." description="Explore India or venture farther afield. We’ll shape the trip around the time you have and the places you want to see." image="/media/hero-maldives.webp" alt="Overwater bungalows in the Maldives" />
       <nav className="anchor-nav" aria-label="Holiday sections">
         <div className="site-container">

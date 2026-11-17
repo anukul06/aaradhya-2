@@ -26,7 +26,7 @@ export default async function ExperiencePage({ params }: Props) {
   const href = enquiryHref(page.slug);
 
   return (
-    <PageShell>
+    <PageShell overlayHeader>
       <PageHero label={page.name} title={page.title} description={page.summary} image={page.image} alt={page.alt} action={{ href, text: "Enquire now" }} />
       <section className="site-container section-space" aria-labelledby="planning-title">
         <div className="section-intro">

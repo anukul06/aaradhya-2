@@ -7,7 +7,7 @@ import { Sparkles, ArrowRight, Compass } from "lucide-react";
 
 export default function BlogPageClient() {
   return (
-    <main className="bg-white">
+    <main id="main-content" className="bg-white">
       {/* Hero Banner */}
       <section className="relative h-[65vh] min-h-[480px] overflow-hidden flex items-center justify-center">
         <Image
@@ -24,7 +24,7 @@ export default function BlogPageClient() {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 text-center px-6 max-w-2xl mx-auto flex flex-col items-center"
+          className="legacy-hero-copy relative z-10 text-center px-6 max-w-2xl mx-auto flex flex-col items-center"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-xs font-semibold uppercase tracking-[0.25em] mb-6">
             <Sparkles className="w-3.5 h-3.5" />

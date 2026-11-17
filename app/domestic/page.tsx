@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function DomesticPage() {
   return (
     <>
-      <Navbar />
+      <Navbar overlay />
       <PageTransition>
         <DomesticPageClient />
         <Footer />

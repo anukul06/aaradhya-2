@@ -50,8 +50,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
     <header ref={header} className={overlay ? "site-header site-header-overlay" : "site-header"}>
       <div className="site-header-inner">
         <Link className="brand" href="/" aria-label="Aaradhya Travel Services home" onClick={closeNavigation}>
-          <Image className="brand-standard" src="/images/logo-blue.png" alt="" width={58} height={60} priority />
-          {overlay && <Image className="brand-overlay" src="/images/logo-gold.png" alt="" width={58} height={60} />}
+          <Image src="/images/logo-gold.png" alt="" width={58} height={60} priority />
         </Link>
         <button ref={menuToggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" aria-label={open ? "Close menu" : "Open menu"} onClick={() => {
           setOpen(!open);
@@ -101,9 +100,9 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
           ) : (
             <Link key={href} className="nav-item" href={href} aria-current={isCurrent(href) ? "page" : undefined} onClick={closeNavigation}>{label}</Link>
           ))}
-          <Link className="button button-navy mobile-enquiry" href="/contact/" onClick={closeNavigation}>Enquire <ArrowUpRight size={15} /></Link>
+          <Link className="button button-outline-light mobile-enquiry" href="/contact/" aria-current={isCurrent("/contact/") ? "page" : undefined} onClick={closeNavigation}>Enquire <ArrowUpRight size={15} /></Link>
         </nav>
-        <Link className={`button header-enquiry ${overlay ? "button-outline-light" : "button-navy"}`} href="/contact/" onClick={closeNavigation}>Enquire <ArrowUpRight size={15} /></Link>
+        <Link className="button button-outline-light header-enquiry" href="/contact/" aria-current={isCurrent("/contact/") ? "page" : undefined} onClick={closeNavigation}>Enquire <ArrowUpRight size={15} /></Link>
       </div>
     </header>
   );
