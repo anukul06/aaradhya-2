@@ -217,7 +217,7 @@ export default function DomesticPageClient() {
   };
 
   return (
-    <main className="bg-white">
+    <main id="main-content" className="bg-white">
       {/* Hero Banner */}
       <section className="relative h-[55vh] min-h-[420px] overflow-hidden">
         <Image

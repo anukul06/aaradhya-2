@@ -16,10 +16,10 @@ Open [the local website](http://localhost:3000). Run `npm run build` to create t
 ## Pages and behaviour
 
 - Home opens with a muted, looping Koh Larn film. It has a still poster, a pause/play control, a smaller mobile file, and an opt-in play control for visitors with reduced motion enabled.
-- Holiday includes International, Domestic and a general travel-document checklist. The existing domestic and international catalogues remain accessible from that page.
+- The Holiday navigation dropdown links directly to the Domestic and International pages. The Holiday overview includes a travel-document checklist.
 - Cruise, Charter, Destination Weddings & Events and Corporate Events each have an enquiry link that preselects the service.
 - The redesigned contact form uses the original Formspree endpoint in `app/lib/formspree.ts`. Phone, email and WhatsApp links use the details from the previous website. Confirm delivery and recipient access before a public launch.
-- Popular destination browsing, package filters and the interactive map use code carried over from the previous site. Map imagery loads from the original third-party tile service.
+- Popular destination browsing and package filters use code carried over from the previous site.
 
 ## Design and media
 

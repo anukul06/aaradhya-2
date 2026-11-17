@@ -6,12 +6,11 @@ import { EnquiryBanner, PhotoCard } from "./components/Editorial";
 import TravelPackages from "./components/TravelPackages";
 import TrendingCarousel from "./components/TrendingCarousel";
 import WhyChooseUs from "./components/WhyChooseUs";
-import ExploreWorldSection from "./components/ExploreWorldSection";
 import { experiences } from "./lib/site-content";
 
 export default function HomePage() {
   return (
-    <PageShell>
+    <PageShell overlayHeader>
       <JourneyHero />
 
       <section className="site-container section-space" id="experiences">
@@ -20,8 +19,8 @@ export default function HomePage() {
           <p>From the places you’ve always wanted to see to the quiet corners you’ve yet to discover, we plan each journey around how you like to travel.</p>
         </div>
         <div className="photo-grid">
-          <PhotoCard href="/holiday/#international" image="/media/dest-switzerland.webp" alt="Swiss chalets in a green alpine valley" title="International holidays" description="Island hideaways, alpine villages and cities worth getting lost in." />
-          <PhotoCard href="/holiday/#domestic" image="/media/dest-rajasthan.webp" alt="The pink sandstone façade of Hawa Mahal in Jaipur" title="Domestic holidays" description="Find a new side of India, from Rajasthan’s palaces to Kerala’s backwaters." />
+          <PhotoCard href="/international/" image="/media/dest-switzerland.webp" alt="Swiss chalets in a green alpine valley" title="International holidays" description="Island hideaways, alpine villages and cities worth getting lost in." />
+          <PhotoCard href="/domestic/" image="/media/dest-rajasthan.webp" alt="The pink sandstone façade of Hawa Mahal in Jaipur" title="Domestic holidays" description="Find a new side of India, from Rajasthan’s palaces to Kerala’s backwaters." />
         </div>
       </section>
 
@@ -50,7 +49,6 @@ export default function HomePage() {
       <div className="legacy-home">
         <TravelPackages />
         <WhyChooseUs />
-        <ExploreWorldSection />
       </div>
       <EnquiryBanner title="Tell us where you’d love to go." description="Share a few ideas and we’ll help you turn them into a plan." />
     </PageShell>
