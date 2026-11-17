@@ -180,21 +180,25 @@ section[id] { scroll-margin-top: 100px; }
   inset: 100% auto auto 0;
   min-width: 175px;
   padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid #ffffffc7;
+  border-radius: 19px;
+  background: linear-gradient(150deg, #fff9, transparent 62%), #eff6fbde;
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
   color: var(--navy);
-  box-shadow: 0 10px 26px #0a1d3426;
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px #92adc033, 0 14px 32px #0a1d3433;
 }
 
 .holiday-options a {
   display: block;
   padding: 10px 12px;
-  border-radius: 7px;
+  border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
 }
-.holiday-options a:hover, .holiday-options a[aria-current="page"] { background: var(--wash); }
+.holiday-options a:hover,
+.holiday-options a:focus-visible,
+.holiday-options a[aria-current="page"] { background: #173b5a12; }
 
 .menu-toggle, .site-nav .mobile-enquiry { display: none; }
 
@@ -209,12 +213,49 @@ section[id] { scroll-margin-top: 100px; }
   .site-header-overlay .site-header-inner { min-height: 100px; }
   .site-header-overlay .brand-standard { display: none; }
   .site-header-overlay .brand-overlay { display: block; }
-  .site-header-overlay .site-nav { color: #fff; }
-  .site-header-overlay .nav-item:hover,
-  .site-header-overlay .nav-item[aria-expanded="true"],
-  .site-header-overlay .nav-item[aria-current="page"] { background: #ffffff2e; }
+  .site-header-overlay .site-nav { gap: 6px; color: #fff; }
 
-  .site-header-overlay .nav-item[aria-current="page"]::after { background: #b2cee4; }
+  .site-header-overlay .nav-item {
+    --pill-highlight: #e2f4ff23;
+    --pill-tint: #17334b33;
+    border-radius: 999px;
+    background: linear-gradient(158deg, var(--pill-highlight), transparent 72%), var(--pill-tint);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    backdrop-filter: blur(12px) saturate(145%);
+    box-shadow: inset 0 0 0 1px #e1f2ff35, inset 0 1px 1px #ffffff38, 0 4px 12px #03111f24;
+    text-shadow: 0 1px 4px #051321b3;
+    transition: box-shadow .2s ease;
+  }
+
+  .site-header-overlay .nav-item:hover,
+  .site-header-overlay .nav-item:focus-visible,
+  .site-header-overlay .nav-item[aria-expanded="true"],
+  .site-header-overlay .nav-item[aria-current="page"] {
+    --pill-highlight: #eef8ff55;
+    --pill-tint: #57789138;
+    box-shadow: inset 0 0 0 1px #ecf8ff66, inset 0 1px 1px #ffffff73, 0 5px 15px #03111f45;
+  }
+
+  .site-header-overlay .nav-item[aria-current="page"]::after {
+    bottom: 4px;
+    height: 2px;
+    background: #d5efff;
+  }
+
+  .site-header-overlay .holiday-options {
+    min-width: 192px;
+    padding: 8px;
+    border-color: #ebf7ff69;
+    background: radial-gradient(ellipse at 18% 0%, #d2edff45, transparent 74%), #122c43a6;
+    color: #fff;
+    box-shadow: inset 0 1px 1px #eefaff6b, inset 0 -1px 2px #c2e8ff26, 0 16px 36px #0617275e;
+    text-shadow: 0 1px 4px #051321b3;
+  }
+
+  .site-header-overlay .holiday-options a:hover,
+  .site-header-overlay .holiday-options a:focus-visible,
+  .site-header-overlay .holiday-options a[aria-current="page"] { background: #e1f1ff2d; }
+
   .site-header-overlay .nav-item:focus-visible,
   .site-header-overlay .brand:focus-visible,
   .site-header-overlay .header-enquiry:focus-visible { outline-color: #d8ecff; }
@@ -472,10 +513,7 @@ section[id] { scroll-margin-top: 100px; }
   .holiday-options {
     position: static;
     margin: 4px 0 11px 12px;
-    border-radius: 0;
-    border: 0;
-    border-left: 1px solid var(--line);
-    box-shadow: none;
+    box-shadow: inset 0 1px 1px #fff, 0 4px 12px #10284713;
   }
   .site-nav .mobile-enquiry { display: inline-flex; margin-top: 14px; }
 }
@@ -501,4 +539,23 @@ section[id] { scroll-margin-top: 100px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+
+@media (prefers-reduced-transparency: reduce) {
+  .holiday-options {
+    background: #f2f7fb;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 1001px) and (prefers-reduced-transparency: reduce) {
+  .site-header-overlay .nav-item {
+    background: #17334b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-header-overlay .holiday-options { background: #17334b; }
 }
