@@ -16,15 +16,15 @@ export default function SectionHeading({
   return (
     <div className={`mb-12 ${center ? "text-center" : ""}`}>
       {label && (
-        <span className="text-accent text-xs font-semibold uppercase tracking-[0.25em] mb-3 block">
+        <span className="eyebrow text-accent mb-3 block">
           {label}
         </span>
       )}
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight">
+      <h2 className="section-title text-foreground">
         {title}
       </h2>
       {description && (
-        <p className="text-gray-500 mt-4 max-w-2xl text-base leading-relaxed mx-auto">
+        <p className="section-description text-gray-500 mt-4 max-w-2xl mx-auto">
           {description}
         </p>
       )}

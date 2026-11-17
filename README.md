@@ -23,4 +23,4 @@ Open [the local website](http://localhost:3000). Run `npm run build` to create t
 
 ## Design and media
 
-The supplied Aaradhya logo is used in the header and footer. Photography and the hero film are held in `public/media/`. See [media credits](MEDIA-CREDITS.md) for sources. Bebas Neue and DM Sans are open-license Phase 1 stand-ins for the condensed headlines and sans-serif body type seen in the Black Tomato reference. Their licence files are in `public/type/`.
+The supplied Aaradhya logo is used in the header and footer. Photography and the hero film are held in `public/media/`. See [media credits](MEDIA-CREDITS.md) for sources. The type scale follows the Black Tomato homepage. League Gothic and Cabin are bundled under their open licences in `public/type/`. They are the fallbacks in Black Tomato’s display and body font stacks.

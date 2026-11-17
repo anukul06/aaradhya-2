@@ -235,13 +235,13 @@ export default function DomesticPageClient() {
           transition={{ duration: 0.7 }}
           className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto"
         >
-          <span className="text-amber-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-3">
+          <span className="eyebrow text-amber-300 mb-3">
             Incredible India
           </span>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight">
+          <h1 className="catalogue-title text-white">
             Domestic Wonders
           </h1>
-          <p className="text-white/80 mt-3.5 max-w-lg text-sm sm:text-base leading-relaxed">
+          <p className="section-description text-white/80 mt-3.5 max-w-lg">
             Curated journeys across India&apos;s most celebrated landscapes, from high Himalayas to royal deserts and tranquil backwaters.
           </p>
         </motion.div>

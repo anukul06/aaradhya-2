@@ -39,7 +39,7 @@ export default function DestinationCard({
         <div className="absolute bottom-0 left-0 right-0 p-5">
           <div className="flex items-center gap-1.5 mb-1.5">
             <MapPin className="w-3.5 h-3.5 text-accent" />
-            <span className="text-white text-base sm:text-lg font-bold tracking-tight">
+            <span className="destination-card-title text-white">
               {title}
             </span>
           </div>
