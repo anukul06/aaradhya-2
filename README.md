@@ -19,7 +19,7 @@ Open [the local website](http://localhost:3000). Run `npm run build` to create t
 - The Holiday navigation dropdown links directly to the Domestic and International pages. The Holiday overview includes a travel-document checklist.
 - Cruise, Charter, Destination Weddings & Events and Corporate Events each have an enquiry link that preselects the service.
 - The redesigned contact form uses the original Formspree endpoint in `app/lib/formspree.ts`. Phone, email and WhatsApp links use the details from the previous website. Confirm delivery and recipient access before a public launch.
-- Popular destination browsing and package filters use code carried over from the previous site.
+- The homepage introduces travel ideas for families, friends, couples and solo travellers. Package filters are available on the Holiday overview.
 
 ## Design and media
 

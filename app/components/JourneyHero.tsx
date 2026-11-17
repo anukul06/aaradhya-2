@@ -50,15 +50,14 @@ export default function JourneyHero() {
       <div className="site-container journey-inner">
         <div className="journey-copy">
           <p className="eyebrow hero-eyebrow">Tailor-made travel</p>
-          <h1 id="journey-title">A world<br />worth exploring.</h1>
-          <p className="journey-description">Personalised holidays, voyages and celebrations.<br className="desktop-break" /> Wherever you want to go, let’s make it yours.</p>
+          <h1 id="journey-title">A world<br className="journey-title-break" /> worth exploring.</h1>
           <div className="button-group">
-            <Link className="button button-light" href="/holiday/">Explore holidays <ArrowUpRight size={16} /></Link>
+            <Link className="button button-light" href="#experiences">Explore experiences <ArrowUpRight size={16} /></Link>
             <Link className="button button-outline-light" href="/contact/">Plan my trip <ArrowUpRight size={16} /></Link>
           </div>
         </div>
         <div className="journey-meta">
-          <a className="hero-discover" href="#experiences"><ArrowDown size={16} /> Discover more</a>
+          <a className="hero-discover" href="#our-approach"><ArrowDown size={16} /> Discover more</a>
           <div className="film-meta">
             <span><MapPin size={15} /> Koh Larn, Thailand</span>
             {available && <button type="button" className="film-toggle" onClick={togglePlayback} aria-label={playing ? "Pause homepage video" : "Play homepage video"}>{playing ? <Pause size={17} /> : <Play size={17} />}</button>}

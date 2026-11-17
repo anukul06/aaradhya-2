@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import PageShell from "../components/PageShell";
+import TravelPackages from "../components/TravelPackages";
 import { EnquiryBanner, PageHero, PhotoCard } from "../components/Editorial";
 import { enquiryHref } from "../lib/site-content";
 
@@ -40,6 +41,7 @@ export default function HolidayPage() {
       <nav className="anchor-nav" aria-label="Holiday sections">
         <div className="site-container">
           {collections.map(({ id, label }) => <a key={id} href={`#${id}`}>{label} <ArrowDown size={14} /></a>)}
+          <a href="#travel-packages">Travel packages <ArrowDown size={14} /></a>
           <a href="#travel-documents">Travel documents <ArrowDown size={14} /></a>
         </div>
       </nav>
@@ -55,6 +57,8 @@ export default function HolidayPage() {
           </div>
         </section>
       ))}
+
+      <TravelPackages />
 
       <section className="document-band section-space" id="travel-documents">
         <div className="site-container">
