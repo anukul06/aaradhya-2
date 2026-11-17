@@ -51,9 +51,9 @@ export default function JourneyHero() {
         <div className="journey-copy">
           <p className="eyebrow hero-eyebrow">Tailor-made travel</p>
           <h1 id="journey-title">A world<br className="journey-title-break" /> worth exploring.</h1>
-          <div className="button-group">
-            <Link className="button button-light" href="#experiences">Explore experiences <ArrowUpRight size={16} /></Link>
-            <Link className="button button-outline-light" href="/contact/">Plan my trip <ArrowUpRight size={16} /></Link>
+          <div className="button-group hero-actions">
+            <Link className="button button-outline-light" href="#experiences">Explore experiences <ArrowUpRight size={16} /></Link>
+            <Link className="button button-navy" href="/contact/">Plan my trip <ArrowUpRight size={16} /></Link>
           </div>
         </div>
         <div className="journey-meta">

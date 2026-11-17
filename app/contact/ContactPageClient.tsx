@@ -1,31 +1,12 @@
 "use client";
 
+import IntlTelInput from "@intl-tel-input/react/with-utils";
+import "intl-tel-input/styles";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type ComponentRef, type FormEvent } from "react";
 import { submitToFormspree } from "../lib/formspree";
 import { enquiryTypes } from "../lib/site-content";
-
-const countryCodes = [
-  ["+91", "India"],
-  ["+44", "United Kingdom"],
-  ["+971", "United Arab Emirates"],
-  ["+1", "United States / Canada"],
-  ["+65", "Singapore"],
-  ["+61", "Australia"],
-  ["+49", "Germany"],
-  ["+33", "France"],
-] as const;
-
-function formatPhoneNumber(countryCode: string, phoneNumber: string) {
-  const code = countryCode.startsWith("+") ? countryCode : `+${countryCode}`;
-  const compactNumber = phoneNumber.replace(/[\s().-]/g, "");
-  const nationalNumber = compactNumber.startsWith(code) ? compactNumber.slice(code.length) : compactNumber;
-  const fullNumber = `${code}${nationalNumber}`;
-  return /^\+[1-9]\d{0,2}$/.test(code) && /^\d+$/.test(nationalNumber) && fullNumber.length <= 16
-    ? fullNumber
-    : null;
-}
 
 export default function ContactPageClient() {
   const params = useSearchParams();
@@ -39,8 +20,7 @@ function EnquiryForm({ requestedService, destination, plan }: { requestedService
   const initialService = enquiryTypes.some(([value]) => value === requestedService) ? requestedService ?? "" : "";
   const sending = useRef(false);
   const confirmation = useRef<HTMLHeadingElement>(null);
-  const phoneInput = useRef<HTMLInputElement>(null);
-  const [countryCode, setCountryCode] = useState<string>(countryCodes[0][0]);
+  const phoneInput = useRef<ComponentRef<typeof IntlTelInput>>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function sendEnquiry(event: FormEvent<HTMLFormElement>) {
@@ -56,10 +36,11 @@ function EnquiryForm({ requestedService, destination, plan }: { requestedService
       return;
     }
 
-    const phone = formatPhoneNumber(countryCode === "other" ? text("customCountryCode") : countryCode, text("phone"));
-    if (!phone) {
-      phoneInput.current?.setCustomValidity("Enter a phone number that matches the selected country code.");
-      phoneInput.current?.reportValidity();
+    const phone = phoneInput.current?.getInstance()?.getNumber();
+    if (!phone || !/^\+[1-9]\d{1,14}$/.test(phone)) {
+      const input = phoneInput.current?.getInput();
+      input?.setCustomValidity("Enter a phone number with its country calling code.");
+      input?.reportValidity();
       return;
     }
 
@@ -89,10 +70,7 @@ function EnquiryForm({ requestedService, destination, plan }: { requestedService
         <CheckCircle2 size={34} aria-hidden="true" />
         <h2 ref={confirmation} tabIndex={-1}>Enquiry received</h2>
         <p>Thank you for getting in touch. Aaradhya Travel will follow up using the contact details you provided.</p>
-        <button className="button button-navy" type="button" onClick={() => {
-          setCountryCode(countryCodes[0][0]);
-          setStatus("idle");
-        }}>Send another enquiry</button>
+        <button className="button button-navy" type="button" onClick={() => setStatus("idle")}>Send another enquiry</button>
       </div>
     );
   }
@@ -107,23 +85,15 @@ function EnquiryForm({ requestedService, destination, plan }: { requestedService
         <label>Email address *<input name="email" type="email" autoComplete="email" required maxLength={180} /></label>
         <div className="phone-field">
           <label htmlFor="enquiry-phone">Phone number *</label>
-          <div className="phone-controls">
-            <select aria-label="Country calling code" autoComplete="tel-country-code" value={countryCode} onChange={(event) => {
-              setCountryCode(event.target.value);
-              phoneInput.current?.setCustomValidity("");
-            }}>
-              {countryCodes.map(([code, country]) => <option key={code} value={code}>{code} {country}</option>)}
-              <option value="other">Other country</option>
-            </select>
-            <input id="enquiry-phone" ref={phoneInput} name="phone" type="tel" autoComplete="tel-national" required maxLength={40}
-              onInput={(event) => event.currentTarget.setCustomValidity("")} />
-          </div>
-          {countryCode === "other" && (
-            <label>Country calling code *
-              <input name="customCountryCode" type="tel" autoComplete="tel-country-code" placeholder="e.g. +81" required
-                pattern="[+]?[1-9][0-9]{0,2}" maxLength={4} onInput={() => phoneInput.current?.setCustomValidity("")} />
-            </label>
-          )}
+          <IntlTelInput
+            ref={phoneInput}
+            initialCountry="in"
+            separateDialCode
+            countrySearch
+            inputProps={{ id: "enquiry-phone", name: "phone", autoComplete: "tel-national", required: true }}
+            onChangeCountry={() => phoneInput.current?.getInput()?.setCustomValidity("")}
+            onChangeNumber={() => phoneInput.current?.getInput()?.setCustomValidity("")}
+          />
         </div>
         <label>I’m interested in *
           <select name="service" required defaultValue={initialService}>
