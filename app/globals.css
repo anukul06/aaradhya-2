@@ -482,7 +482,8 @@ section[id] { scroll-margin-top: 100px; }
 .contact-form .enquiry-context { margin-block: 10px; color: var(--navy); font-weight: 700; }
 .form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-block: 24px; }
 .form-fields label { display: grid; align-content: start; gap: 6px; color: var(--navy); font-size: 14px; font-weight: 700; }
-.form-fields input, .form-fields select, .form-fields textarea {
+.form-fields label > :is(input, select, textarea),
+.phone-field input[type="tel"] {
   width: 100%;
   min-width: 0;
   min-height: 46px;
@@ -499,6 +500,7 @@ section[id] { scroll-margin-top: 100px; }
 .phone-field .iti { width: 100%; }
 .phone-field .iti__selected-country { color: var(--navy); }
 .phone-field .iti__selected-country:focus-visible { outline-offset: -3px; }
+.iti__search-input:focus-visible { outline-offset: -2px; }
 .form-fields textarea { resize: vertical; }
 .field-wide { grid-column: 1 / -1; }
 .contact-form .form-error { color: #8b1833; margin-bottom: 12px; }
