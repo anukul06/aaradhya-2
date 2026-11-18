@@ -680,18 +680,18 @@ section[id] { scroll-margin-top: 100px; }
 .experience-stories > .experience-about,
 .experience-stories > .experience-story-list { position: relative; z-index: 1; }
 .travel-atmosphere { position: absolute; inset: 0; z-index: 0; pointer-events: none; user-select: none; color: #7296aa; }
-.atmosphere-contours { position: absolute; width: clamp(340px, 43vw, 680px); right: -230px; top: -90px; opacity: .11; transform: rotate(-16deg); }
+.atmosphere-contours { position: absolute; width: clamp(340px, 43vw, 680px); right: -230px; top: -90px; opacity: .15; transform: rotate(-16deg); }
 .atmosphere-contours svg { width: 100%; stroke: currentColor; stroke-width: 1.3; }
-.atmosphere-flight { position: absolute; left: -70px; bottom: 15px; width: 290px; height: 250px; opacity: .12; }
+.atmosphere-flight { position: absolute; left: -70px; bottom: 15px; width: 290px; height: 250px; opacity: .16; }
 .atmosphere-route { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.15; stroke-dasharray: 3 9; }
 .atmosphere-plane { position: absolute; width: 62px; height: 62px; right: -4px; top: 12px; transform: rotate(-12deg); animation: travel-plane-float 18s ease-in-out infinite; }
-.atmosphere-cloud { position: absolute; left: 8%; top: 24px; width: 100px; height: 65px; opacity: .08; animation: travel-cloud-drift 28s ease-in-out infinite; }
+.atmosphere-cloud { position: absolute; left: 8%; top: 24px; width: 100px; height: 65px; opacity: .11; animation: travel-cloud-drift 28s ease-in-out infinite; }
 .travel-atmosphere--stories .atmosphere-contours { top: 16%; left: -300px; right: auto; transform: rotate(32deg); }
 .travel-atmosphere--stories .atmosphere-flight { top: 55%; bottom: auto; left: auto; right: 0; transform: rotate(-25deg); }
 .travel-atmosphere--stories .atmosphere-cloud { top: 38%; left: auto; right: 3%; width: 150px; height: 90px; }
 .travel-atmosphere--stories .atmosphere-contours--second { top: 47%; left: auto; right: -300px; transform: rotate(-30deg); }
 .travel-atmosphere--stories .atmosphere-contours--third { top: 80%; left: -280px; transform: rotate(12deg); }
-.atmosphere-compass { position: absolute; width: 210px; height: 210px; top: 70%; left: -65px; opacity: .085; transform: rotate(-20deg); }
+.atmosphere-compass { position: absolute; width: 210px; height: 210px; top: 70%; left: -65px; opacity: .115; transform: rotate(-20deg); }
 @keyframes travel-plane-float {
   0%, 100% { transform: translate(0, 0) rotate(-12deg); }
   50% { transform: translate(13px, -15px) rotate(-6deg); }
@@ -701,8 +701,8 @@ section[id] { scroll-margin-top: 100px; }
   50% { transform: translateX(24px); }
 }
 @media (max-width: 700px) {
-  .atmosphere-contours { right: -250px; opacity: .09; }
-  .atmosphere-flight { left: -145px; opacity: .085; }
+  .atmosphere-contours { right: -250px; opacity: .12; }
+  .atmosphere-flight { left: -145px; opacity: .115; }
   .atmosphere-cloud { left: -25px; width: 78px; }
   .travel-atmosphere--stories .atmosphere-flight { right: -160px; }
   .atmosphere-compass { left: -135px; }
@@ -712,11 +712,11 @@ section[id] { scroll-margin-top: 100px; }
 }
 
 /* Blue ink landscapes and wave rhythms connect the travel stories. */
-.home-intro-atmosphere { background: radial-gradient(ellipse at 0 100%, #eaf3fa80, transparent 49%), radial-gradient(ellipse at 100% 0, #edf5fc99, transparent 45%); }
-.experience-stories { background: linear-gradient(180deg, #fff 0%, #f5f9fd66 20%, #fff 38%, #f0f6fc77 58%, #fff 78%, #f3f8fc88 100%); }
-.atmosphere-mountains { position: absolute; bottom: -8px; left: -65px; width: clamp(330px, 39vw, 590px); color: #497fa9; opacity: .19; }
+.home-intro-atmosphere { background: radial-gradient(ellipse at 0 100%, #dcebf780, transparent 49%), radial-gradient(ellipse at 100% 0, #e3effa99, transparent 45%); }
+.experience-stories { background: linear-gradient(180deg, #fff 0%, #edf5fb80 20%, #fff 38%, #e5effa88 58%, #fff 78%, #e9f2fa99 100%); }
+.atmosphere-mountains { position: absolute; bottom: -8px; left: -65px; width: clamp(330px, 39vw, 590px); color: #497fa9; opacity: .24; }
 .atmosphere-mountains svg { width: 100%; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.atmosphere-waves { position: absolute; right: -80px; bottom: -45px; width: clamp(330px, 40vw, 590px); opacity: .13; color: #467fae; mask-image: linear-gradient(120deg, transparent, #000 60%); }
+.atmosphere-waves { position: absolute; right: -80px; bottom: -45px; width: clamp(330px, 40vw, 590px); opacity: .17; color: #467fae; mask-image: linear-gradient(120deg, transparent, #000 60%); }
 .atmosphere-waves svg { width: 100%; stroke: currentColor; stroke-width: 1; }
 .travel-atmosphere--intro .atmosphere-flight { bottom: 90px; left: -90px; }
 .travel-atmosphere--stories .atmosphere-mountains { top: 6%; bottom: auto; left: -80px; }
@@ -725,15 +725,15 @@ section[id] { scroll-margin-top: 100px; }
 .travel-atmosphere--stories .atmosphere-waves { top: 22%; bottom: auto; right: -85px; }
 .travel-atmosphere--stories .atmosphere-waves--second { top: 57%; right: auto; left: -85px; transform: scaleX(-1); }
 .travel-atmosphere--stories .atmosphere-waves--third { top: 93%; }
-.atmosphere-connecting-trail { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #6b9ec3; stroke-width: 1.2; stroke-dasharray: 3 11; opacity: .18; }
-.atmosphere-connecting-trail .atmosphere-river { stroke-width: 38; stroke-dasharray: none; opacity: .13; }
+.atmosphere-connecting-trail { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #6b9ec3; stroke-width: 1.2; stroke-dasharray: 3 11; opacity: .23; }
+.atmosphere-connecting-trail .atmosphere-river { stroke-width: 38; stroke-dasharray: none; opacity: .17; }
 @media (max-width: 700px) {
-  .atmosphere-mountains { left: -130px; opacity: .14; width: 350px; }
-  .atmosphere-waves { right: -180px; opacity: .1; }
+  .atmosphere-mountains { left: -130px; opacity: .18; width: 350px; }
+  .atmosphere-waves { right: -180px; opacity: .13; }
   .travel-atmosphere--intro .atmosphere-flight { left: -155px; }
   .travel-atmosphere--stories .atmosphere-mountains { left: -160px; }
   .travel-atmosphere--stories .atmosphere-mountains--second { left: auto; right: -160px; }
   .travel-atmosphere--stories .atmosphere-waves { right: -185px; }
   .travel-atmosphere--stories .atmosphere-waves--second { right: auto; left: -185px; }
-  .atmosphere-connecting-trail { opacity: .1; }
+  .atmosphere-connecting-trail { opacity: .13; }
 }
