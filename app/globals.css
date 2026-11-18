@@ -741,3 +741,22 @@ section[id] { scroll-margin-top: 100px; }
 .footer-grid .contact-numbers { color: #d3dce6; font-size: 14px; line-height: 1.65; margin-block: 6px; }
 .footer-grid .contact-numbers a { margin-block: 0; }
 .contact-aside > .contact-numbers { margin-block: 7px; }
+
+.travel-document-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+.travel-guide-card { padding: clamp(24px, 3vw, 42px); border: 1px solid var(--line); background: #f6f9fc; }
+.travel-guide-card > .eyebrow { color: var(--muted); margin-bottom: 12px; }
+.travel-guide-card > h2 { font-family: var(--display-face); font-size: 38px; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; }
+.travel-checklist { display: grid; gap: 24px; margin-block: 28px; list-style: none; padding: 0; }
+.travel-checklist li { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+.travel-check-marker { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border: 1px solid #b3cadc; border-radius: 50%; background: #e7f0f7; color: var(--navy); font-size: 12px; }
+.travel-checklist h3 { font-size: 17px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 6px; }
+.travel-checklist p { font-size: 16px; line-height: 1.7; color: var(--muted); }
+.travel-guide-card .text-link { font-size: 13px; line-height: 1.5; }
+#packing-essentials .travel-checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+.travel-guide-source { font-size: 13px; line-height: 1.7; color: var(--muted); margin-top: 24px; max-width: 90ch; }
+.travel-guide-source a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.travel-rule-list { border-top: 1px solid var(--line); }
+.travel-rule-list details { padding-block: 22px; border-bottom: 1px solid var(--line); }
+.travel-rule-list summary { font-size: 18px; font-weight: 700; cursor: pointer; color: var(--navy); }
+.travel-rule-list details p { margin-top: 14px; max-width: 85ch; color: var(--muted); line-height: 1.7; }
+@media (max-width: 800px) { .travel-document-columns, #packing-essentials .travel-checklist { grid-template-columns: 1fr; } }
