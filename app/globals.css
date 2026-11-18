@@ -225,7 +225,7 @@ section[id] { scroll-margin-top: 100px; }
   .page-hero .page-hero-inner { padding-top: calc(60px + var(--desktop-header-height)); }
   .legacy-hero-copy { padding-top: var(--desktop-header-height); }
 
-  .site-header-home.site-header-overlay { background: transparent; }
+  .site-header-home.site-header-overlay { background: linear-gradient(180deg, #08172566, #08172526 72%, transparent); }
   .journey-hero { aspect-ratio: 2 / 1; }
   .journey-hero .journey-inner { min-height: 0; height: 100%; }
   .journey-inner {
