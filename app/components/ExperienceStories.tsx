@@ -55,7 +55,7 @@ export default function ExperienceStories() {
       </div>
       <div className="experience-story-list">
         {journeys.map(([category, href, image, title, description, alt]) => (
-          <article className="experience-story site-container" key={title}>
+          <article className="experience-story" key={title}>
             <div className="experience-story-copy">
               <p className="eyebrow">{category}</p>
               <h3>{title}</h3>
@@ -63,7 +63,7 @@ export default function ExperienceStories() {
               <Link className="text-link" href={href}>Explore {category.toLowerCase()} <ArrowUpRight size={16} /></Link>
             </div>
             <div className="experience-story-image">
-              <Image src={`/media/${image}.webp`} alt={alt} fill sizes="(max-width: 700px) 100vw, 55vw" />
+              <Image src={`/media/${image}.webp`} alt={alt} fill sizes="(max-width: 700px) 100vw, 50vw" />
             </div>
           </article>
         ))}
