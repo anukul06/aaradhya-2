@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Search } from "lucide-react";
 import DestinationCard from "./DestinationCard";
@@ -8,20 +9,29 @@ import SectionHeading from "./SectionHeading";
 import PlanCustomizationModal, { type SelectedPlanDetails } from "./PlanCustomizationModal";
 import { destinations, type DestinationGroup } from "../lib/destinations";
 
-const categories = {
-  domestic: [["all","All Destinations"],["himalayas","Himalayas & North"],["beaches","Beaches & Islands"],["heritage","Heritage & Royal"],["south","South & Hills"],["northeast","East & North East"]],
-  international: [["all","All Destinations"],["europe","Europe"],["asia","Asia"],["islands","Islands"],["middle-east","Middle East"],["africa","Africa"],["americas","Americas"],["oceania","Oceania"]],
-};
+import { destinationFilters, matchesDestinationFilter } from "../lib/destination-filters";
 
 export default function DestinationCatalogue({ group }: { group: DestinationGroup }) {
-  const [category, setCategory] = useState("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const requestedFilter = params.get("filter") || "all";
+  const category = destinationFilters[group].some(([value]) => value === requestedFilter) ? requestedFilter : "all";
+
+  function setCategory(value: string) {
+    const nextParams = new URLSearchParams(params.toString());
+    if (value === "all") nextParams.delete("filter");
+    else nextParams.set("filter", value);
+    const queryString = nextParams.toString();
+    router.push(pathname + (queryString ? "?" + queryString : ""), { scroll: false });
+  }
   const [search, setSearch] = useState("");
   const [plan, setPlan] = useState<SelectedPlanDetails | null>(null);
   const domestic = group === "domestic";
   const places = destinations[group];
   const query = search.trim().toLocaleLowerCase();
   const filtered = places.filter(place =>
-    (category === "all" || place.category === category) &&
+    matchesDestinationFilter(group, category, place) &&
     [place.title, place.location, place.description].some(value => value.toLocaleLowerCase().includes(query))
   );
 
@@ -41,7 +51,7 @@ export default function DestinationCatalogue({ group }: { group: DestinationGrou
           <SectionHeading label="Our Destinations" title={domestic ? "Handpicked Indian Experiences" : "World-Class Experiences"} description={`Explore ${places.length} destinations and open a place to start shaping your own itinerary.`} />
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-gray-100">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2" aria-label="Filter destinations">
-              {categories[group].map(([value,label]) => <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)} className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer ${category===value ? "bg-accent text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>{label}</button>)}
+              {destinationFilters[group].map(([value,label]) => <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)} className={`px-4 py-2 text-xs font-semibold rounded-full transition-colors cursor-pointer ${category===value ? "bg-accent text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>{label}</button>)}
             </div>
             <div className="relative w-full md:w-72 shrink-0">
               <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
