@@ -706,3 +706,30 @@ section[id] { scroll-margin-top: 100px; }
 @media (prefers-reduced-motion: reduce) {
   .atmosphere-plane, .atmosphere-cloud { animation: none; }
 }
+
+/* Blue ink landscapes and wave rhythms connect the travel stories. */
+.home-intro-atmosphere { background: radial-gradient(ellipse at 0 100%, #eaf3fa80, transparent 49%), radial-gradient(ellipse at 100% 0, #edf5fc99, transparent 45%); }
+.experience-stories { background: linear-gradient(180deg, #fff 0%, #f5f9fd66 20%, #fff 38%, #f0f6fc77 58%, #fff 78%, #f3f8fc88 100%); }
+.atmosphere-mountains { position: absolute; bottom: -8px; left: -65px; width: clamp(330px, 39vw, 590px); color: #497fa9; opacity: .19; }
+.atmosphere-mountains svg { width: 100%; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.atmosphere-waves { position: absolute; right: -80px; bottom: -45px; width: clamp(330px, 40vw, 590px); opacity: .13; color: #467fae; mask-image: linear-gradient(120deg, transparent, #000 60%); }
+.atmosphere-waves svg { width: 100%; stroke: currentColor; stroke-width: 1; }
+.travel-atmosphere--intro .atmosphere-flight { bottom: 90px; left: -90px; }
+.travel-atmosphere--stories .atmosphere-mountains { top: 6%; bottom: auto; left: -80px; }
+.travel-atmosphere--stories .atmosphere-mountains--second { top: 36%; left: auto; right: -90px; transform: scaleX(-1); }
+.travel-atmosphere--stories .atmosphere-mountains--third { top: 76%; left: -70px; }
+.travel-atmosphere--stories .atmosphere-waves { top: 22%; bottom: auto; right: -85px; }
+.travel-atmosphere--stories .atmosphere-waves--second { top: 57%; right: auto; left: -85px; transform: scaleX(-1); }
+.travel-atmosphere--stories .atmosphere-waves--third { top: 93%; }
+.atmosphere-connecting-trail { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #6b9ec3; stroke-width: 1.2; stroke-dasharray: 3 11; opacity: .18; }
+.atmosphere-connecting-trail .atmosphere-river { stroke-width: 38; stroke-dasharray: none; opacity: .13; }
+@media (max-width: 700px) {
+  .atmosphere-mountains { left: -130px; opacity: .14; width: 350px; }
+  .atmosphere-waves { right: -180px; opacity: .1; }
+  .travel-atmosphere--intro .atmosphere-flight { left: -155px; }
+  .travel-atmosphere--stories .atmosphere-mountains { left: -160px; }
+  .travel-atmosphere--stories .atmosphere-mountains--second { left: auto; right: -160px; }
+  .travel-atmosphere--stories .atmosphere-waves { right: -185px; }
+  .travel-atmosphere--stories .atmosphere-waves--second { right: auto; left: -185px; }
+  .atmosphere-connecting-trail { opacity: .1; }
+}
