@@ -668,3 +668,41 @@ section[id] { scroll-margin-top: 100px; }
 
 .destination-photo-credit { display: block; font-size: 10px; line-height: 1.4; color: var(--muted); margin-top: 7px; overflow-wrap: anywhere; }
 .destination-photo-credit:hover { text-decoration: underline; }
+
+/* Airy travel sketches sit behind the homepage content. */
+.home-intro-atmosphere,
+.experience-stories { position: relative; isolation: isolate; overflow: clip; }
+.home-intro-atmosphere > .journey-intro,
+.experience-stories > .experience-about,
+.experience-stories > .experience-story-list { position: relative; z-index: 1; }
+.travel-atmosphere { position: absolute; inset: 0; z-index: 0; pointer-events: none; user-select: none; color: #7296aa; }
+.atmosphere-contours { position: absolute; width: clamp(340px, 43vw, 680px); right: -230px; top: -90px; opacity: .11; transform: rotate(-16deg); }
+.atmosphere-contours svg { width: 100%; stroke: currentColor; stroke-width: 1.3; }
+.atmosphere-flight { position: absolute; left: -70px; bottom: 15px; width: 290px; height: 250px; opacity: .12; }
+.atmosphere-route { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.15; stroke-dasharray: 3 9; }
+.atmosphere-plane { position: absolute; width: 62px; height: 62px; right: -4px; top: 12px; transform: rotate(-12deg); animation: travel-plane-float 18s ease-in-out infinite; }
+.atmosphere-cloud { position: absolute; left: 8%; top: 24px; width: 100px; height: 65px; opacity: .08; animation: travel-cloud-drift 28s ease-in-out infinite; }
+.travel-atmosphere--stories .atmosphere-contours { top: 16%; left: -300px; right: auto; transform: rotate(32deg); }
+.travel-atmosphere--stories .atmosphere-flight { top: 55%; bottom: auto; left: auto; right: 0; transform: rotate(-25deg); }
+.travel-atmosphere--stories .atmosphere-cloud { top: 38%; left: auto; right: 3%; width: 150px; height: 90px; }
+.travel-atmosphere--stories .atmosphere-contours--second { top: 47%; left: auto; right: -300px; transform: rotate(-30deg); }
+.travel-atmosphere--stories .atmosphere-contours--third { top: 80%; left: -280px; transform: rotate(12deg); }
+.atmosphere-compass { position: absolute; width: 210px; height: 210px; top: 70%; left: -65px; opacity: .085; transform: rotate(-20deg); }
+@keyframes travel-plane-float {
+  0%, 100% { transform: translate(0, 0) rotate(-12deg); }
+  50% { transform: translate(13px, -15px) rotate(-6deg); }
+}
+@keyframes travel-cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(24px); }
+}
+@media (max-width: 700px) {
+  .atmosphere-contours { right: -250px; opacity: .09; }
+  .atmosphere-flight { left: -145px; opacity: .085; }
+  .atmosphere-cloud { left: -25px; width: 78px; }
+  .travel-atmosphere--stories .atmosphere-flight { right: -160px; }
+  .atmosphere-compass { left: -135px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere-plane, .atmosphere-cloud { animation: none; }
+}

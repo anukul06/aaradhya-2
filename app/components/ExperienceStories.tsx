@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import TravelAtmosphere from "./TravelAtmosphere";
 
 const journeys = [
   ["Domestic", "/domestic/?filter=mountains#domestic-destinations", "dest-ladakh", "Mountains that make you pause", "Follow the road to Ladakh’s open valleys and high-altitude lakes. Leave time for a monastery visit, a cup of butter tea and the changing light across the mountains.", "Pangong Lake and the mountains of Ladakh"],
@@ -35,6 +36,7 @@ const categories = [
 export default function ExperienceStories() {
   return (
     <section id="experiences" className="experience-stories" aria-labelledby="experiences-title">
+      <TravelAtmosphere variant="stories" />
       <div className="site-container experience-about">
         <div className="section-intro">
           <p className="eyebrow">About Aaradhya Travel</p>
