@@ -734,3 +734,10 @@ section[id] { scroll-margin-top: 100px; }
   .travel-atmosphere--stories .atmosphere-waves--second { right: auto; left: -185px; }
   .atmosphere-connecting-trail { opacity: .13; }
 }
+
+.contact-numbers { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 4px; }
+.contact-numbers a { white-space: nowrap; }
+.contact-numbers a:hover { text-decoration: underline; }
+.footer-grid .contact-numbers { color: #d3dce6; font-size: 14px; line-height: 1.65; margin-block: 6px; }
+.footer-grid .contact-numbers a { margin-block: 0; }
+.contact-aside > .contact-numbers { margin-block: 7px; }

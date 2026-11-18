@@ -22,6 +22,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { submitToFormspree } from "../lib/formspree";
+import { contact } from "../lib/site-content";
+import ContactNumbers from "./ContactNumbers";
 
 export interface SelectedPlanDetails {
   title: string;
@@ -151,7 +153,7 @@ export default function PlanCustomizationModal({
 ---------------------------------------
 Please share customized itinerary and best quote.`;
 
-    return `https://wa.me/917842045171?text=${encodeURIComponent(message)}`;
+    return `${contact.whatsapp}?text=${encodeURIComponent(message)}`;
   };
 
   return (
@@ -320,7 +322,7 @@ Please share customized itinerary and best quote.`;
                       <input
                         type="tel"
                         required
-                        placeholder="+91 78420 45171"
+                        placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
@@ -535,7 +537,7 @@ Please share customized itinerary and best quote.`;
           <div className="bg-gray-50 px-6 py-3.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
             <div className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-accent" />
-              <span>Need immediate assistance? Call <a href="tel:+917842045171" className="font-bold hover:underline">+91 78420 45171</a></span>
+              <span>Need immediate assistance? Call <ContactNumbers /></span>
             </div>
             <span className="text-gray-400">100% Tailored & Transparent Pricing</span>
           </div>

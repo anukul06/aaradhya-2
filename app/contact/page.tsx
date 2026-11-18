@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageShell from "../components/PageShell";
 import { contact } from "../lib/site-content";
 import ContactPageClient from "./ContactPageClient";
+import ContactNumbers from "../components/ContactNumbers";
 
 export const metadata: Metadata = {
   title: "Contact & Enquiries",
@@ -25,7 +26,7 @@ export default function ContactPage() {
         <Suspense fallback={<p>Loading enquiry form…</p>}><ContactPageClient /></Suspense>
         <aside className="contact-aside">
           <h2>Talk to us directly</h2>
-          <a href={`tel:${contact.tel}`}>{contact.phone}</a>
+          <ContactNumbers />
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <a className="text-link" href={contact.whatsapp}>Message on WhatsApp <ArrowUpRight size={16} /></a>
           <hr />

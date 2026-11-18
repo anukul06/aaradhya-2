@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { contact, primaryLinks } from "../lib/site-content";
+import ContactNumbers from "./ContactNumbers";
 
 export default function Footer() {
   return (
@@ -19,7 +20,7 @@ export default function Footer() {
         </nav>
         <div className="footer-contact">
           <h2>Get in touch</h2>
-          <a href={`tel:${contact.tel}`}>{contact.phone}</a>
+          <ContactNumbers />
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <Link href="/contact/">Send an enquiry <ArrowUpRight size={15} /></Link>
         </div>

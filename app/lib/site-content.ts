@@ -1,8 +1,10 @@
 export const contact = {
-  phone: "+91 78420 45171",
-  tel: "+917842045171",
+  phones: [
+    { label: "+91 98667 77771", tel: "+919866777771" },
+    { label: "+91 95023 33964", tel: "+919502333964" },
+  ],
   email: "hello@aaradhyatravel.com",
-  whatsapp: "https://wa.me/917842045171",
+  whatsapp: "https://wa.me/919866777771",
 };
 
 export const experiences = [
