@@ -636,3 +636,32 @@ section[id] { scroll-margin-top: 100px; }
 @media (prefers-reduced-transparency: reduce) {
   .google-review-card { background: #f5f8fa; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+.experience-about { padding-block: 30px 72px; }
+.experience-about .section-intro { max-width: 760px; margin-inline: auto; text-align: center; }
+.experience-about .section-intro p { margin-inline: auto; }
+.experience-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.experience-panel-image { position: relative; aspect-ratio: 1.4; overflow: hidden; }
+.experience-panel-image img { object-fit: cover; transition: transform .4s ease; }
+.experience-panel:hover img { transform: scale(1.035); }
+.experience-panel h3 { display: flex; align-items: center; justify-content: space-between; margin-top: 17px; color: var(--navy); font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+.experience-panel p { margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.experience-story-list { padding-bottom: 70px; }
+.experience-story { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(28px, 7vw, 100px); padding-block: clamp(30px, 4vw, 60px); }
+.experience-story:nth-child(even) { grid-template-columns: 1.1fr 1fr; }
+.experience-story:nth-child(even) .experience-story-image { grid-column: 1; grid-row: 1; }
+.experience-story:nth-child(even) .experience-story-copy { grid-column: 2; grid-row: 1; }
+.experience-story-copy .eyebrow { color: var(--muted); margin-bottom: 14px; }
+.experience-story-copy h3 { font-family: var(--display-face); font-size: var(--section-type-size); font-weight: 400; line-height: 1.08; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
+.experience-story-copy > p:not(.eyebrow) { margin-block: 22px; color: var(--muted); line-height: 1.7; max-width: 48ch; }
+.experience-story-image { position: relative; aspect-ratio: 1.28; background: var(--wash); }
+.experience-story-image img { object-fit: cover; }
+@media (max-width: 1000px) { .experience-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .experience-story, .experience-story:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
+  .experience-story:nth-child(even) .experience-story-copy, .experience-story:nth-child(even) .experience-story-image { grid-column: auto; grid-row: auto; }
+  .experience-story-image { grid-row: 1 !important; grid-column: 1 !important; }
+  .experience-story-copy { grid-row: 2 !important; grid-column: 1 !important; }
+  .experience-about { padding-bottom: 35px; }
+}
+@media (max-width: 440px) { .experience-panels { gap: 24px 15px; } .experience-panel h3 { font-size: 13px; letter-spacing: .5px; } }
