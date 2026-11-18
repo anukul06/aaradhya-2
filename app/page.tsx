@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageShell from "./components/PageShell";
 import JourneyHero from "./components/JourneyHero";
+import GoogleReviews from "./components/GoogleReviews";
 import { PhotoCard } from "./components/Editorial";
 import { experiences } from "./lib/site-content";
 
@@ -83,6 +84,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <GoogleReviews />
     </PageShell>
   );
 }

@@ -579,3 +579,60 @@ section[id] { scroll-margin-top: 100px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.reviews-section {
+  position: relative;
+  background: linear-gradient(#e7f0f3d9, #edf3f3bb), url("/media/dest-switzerland.webp") center 48% / cover;
+  color: var(--navy);
+}
+.reviews-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 35px; }
+.reviews-heading .eyebrow { margin-bottom: 9px; }
+.reviews-summary { display: grid; gap: 5px; flex-shrink: 0; }
+.reviews-summary > span:last-child { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.google-word { font-family: Arial, sans-serif; font-size: 24px; letter-spacing: -1px; font-weight: 600; }
+.google-word i { font-style: normal; }
+.google-word i:nth-child(1), .google-word i:nth-child(4) { color: #4285f4; }
+.google-word i:nth-child(2), .google-word i:nth-child(6) { color: #ea4335; }
+.google-word i:nth-child(3) { color: #fbbc05; }
+.google-word i:nth-child(5) { color: #34a853; }
+.reviews-window { position: relative; }
+.reviews-window::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 24px; background: linear-gradient(90deg, transparent, #eaf1f2b3); pointer-events: none; }
+.reviews-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 8px 0 18px; }
+.reviews-track::-webkit-scrollbar { display: none; }
+.google-review-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  scroll-snap-align: start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: clamp(21px, 2.3vw, 32px);
+  border-radius: 30px;
+  border: 1px solid #ffffffdb;
+  background: linear-gradient(140deg, #ffffffb8, #ffffff47);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 20px #213b5510;
+}
+.google-review-card:hover { background-color: #ffffff38; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-author img { border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #dce6ed; }
+.review-author > div { min-width: 0; }
+.review-author strong { display: block; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.review-author div span { font-size: 12px; color: var(--muted); }
+.google-g { margin-left: auto; font-family: Arial, sans-serif; font-size: 23px; font-weight: 700; color: #4285f4; }
+.review-stars { color: #a65d00; letter-spacing: 2px; font-size: 18px; }
+.google-review-card blockquote { margin: 0; line-height: 1.6; font-size: 17px; flex: 1; min-height: 150px; }
+.review-source { display: flex; align-items: center; gap: 6px; font-size: 12px; padding-top: 10px; border-top: 1px solid #10284722; }
+.reviews-controls { display: flex; justify-content: center; gap: 9px; margin-top: 16px; }
+.reviews-controls button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #ffffff8f; border: 1px solid #fff; cursor: pointer; }
+.reviews-controls button:hover { background: white; }
+.reviews-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; }
+@media (max-width: 950px) { .google-review-card { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 600px) {
+  .reviews-heading { align-items: flex-start; flex-direction: column; }
+  .google-review-card { flex-basis: 100%; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .google-review-card { background: #f5f8fa; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
