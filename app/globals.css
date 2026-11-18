@@ -665,3 +665,6 @@ section[id] { scroll-margin-top: 100px; }
   .experience-about { padding-bottom: 35px; }
 }
 @media (max-width: 440px) { .experience-panels { gap: 24px 15px; } .experience-panel h3 { font-size: 13px; letter-spacing: .5px; } }
+
+.destination-photo-credit { display: block; font-size: 10px; line-height: 1.4; color: var(--muted); margin-top: 7px; overflow-wrap: anywhere; }
+.destination-photo-credit:hover { text-decoration: underline; }

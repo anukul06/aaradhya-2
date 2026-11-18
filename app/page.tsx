@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageShell from "./components/PageShell";
 import JourneyHero from "./components/JourneyHero";
 import GoogleReviews from "./components/GoogleReviews";
+import InstagramSection from "./components/InstagramSection";
 import ExperienceStories from "./components/ExperienceStories";
 
 export default function HomePage() {
@@ -20,6 +21,7 @@ export default function HomePage() {
 
       <ExperienceStories />
       <GoogleReviews />
+      <InstagramSection />
     </PageShell>
   );
 }
