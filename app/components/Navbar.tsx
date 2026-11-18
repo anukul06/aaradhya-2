@@ -47,7 +47,7 @@ export default function Navbar({ overlay = false }: { overlay?: boolean }) {
   }, [open, holidayOpen]);
 
   return (
-    <header ref={header} className={overlay ? "site-header site-header-overlay" : "site-header"}>
+    <header ref={header} className={`${overlay ? "site-header site-header-overlay" : "site-header"}${path === "" ? " site-header-home" : ""}`}>
       <div className="site-header-inner">
         <Link className="brand" href="/" aria-label="Aaradhya Travel Services home" onClick={closeNavigation}>
           <Image src="/images/logo-gold.png" alt="" width={58} height={60} priority />

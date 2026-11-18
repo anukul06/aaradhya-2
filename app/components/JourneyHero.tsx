@@ -46,7 +46,6 @@ export default function JourneyHero() {
     <section className="journey-hero" aria-labelledby="journey-title">
       <video ref={film} className="journey-film" poster="/media/koh-larn.webp" preload="none" muted loop playsInline aria-hidden="true"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setAvailable(false)} />
-      <div className="hero-scrim" />
       <div className="site-container journey-inner">
         <div className="journey-copy">
           <p className="eyebrow hero-eyebrow">Tailor-made travel</p>
