@@ -5,9 +5,10 @@ import PageTransition from "../components/PageTransition";
 import BlogPageClient from "./BlogPageClient";
 
 export const metadata: Metadata = {
-  title: "Travel Stories & Guides — Aaradhya Travel Services",
+  title: { absolute: "Travel Stories & Guides — Aaradhya Travel Services" },
   description:
     "Explore insider travel guides, itinerary tips, packing playbooks, and honeymoon advice curated by Aaradhya Travel experts.",
+  alternates: { canonical: "/blog/" },
 };
 
 export default function BlogPage() {

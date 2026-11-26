@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PageShell from "./components/PageShell";
@@ -6,6 +7,8 @@ import GoogleReviews from "./components/GoogleReviews";
 import InstagramSection from "./components/InstagramSection";
 import ExperienceStories from "./components/ExperienceStories";
 import TravelAtmosphere from "./components/TravelAtmosphere";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (

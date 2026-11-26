@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type ComponentRef, type FormEvent } from "react";
 import { submitToFormspree } from "../lib/formspree";
-import { enquiryTypes } from "../lib/site-content";
+import { contact, enquiryTypes } from "../lib/site-content";
 
 export default function ContactPageClient() {
   const params = useSearchParams();
@@ -107,7 +107,7 @@ function EnquiryForm({ requestedService, destination, plan }: { requestedService
         <label className="field-wide">Tell us more<textarea name="notes" rows={5} maxLength={3000} placeholder="What would make this trip or event special for you?" /></label>
       </div>
       <div hidden><label>Leave this blank<input name="_gotcha" tabIndex={-1} autoComplete="off" /></label></div>
-      {status === "error" && <p className="form-error" role="alert">We couldn’t send your enquiry. Check your details and try again, or call or email us directly.</p>}
+      {status === "error" && <p className="form-error" role="alert">We couldn’t send your enquiry. Check your details and try again, or <a href={`mailto:${contact.email}?subject=${encodeURIComponent("Aaradhya Travel enquiry")}`}>email us directly</a>.</p>}
       <button className="button button-navy" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"} <ArrowRight size={16} /></button>
     </form>
   );

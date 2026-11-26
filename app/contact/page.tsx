@@ -8,8 +8,10 @@ import ContactPageClient from "./ContactPageClient";
 import ContactNumbers from "../components/ContactNumbers";
 
 export const metadata: Metadata = {
-  title: "Contact & Enquiries",
-  description: "Contact Aaradhya Travel Services to plan a holiday, cruise, charter, wedding or corporate event.",
+  title: { absolute: "Make an Enquiry — Aaradhya Travel Services" },
+  description:
+    "Get in touch with Aaradhya Travel Services. Plan your bespoke luxury vacation with our private holiday concierges in Hyderabad.",
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {

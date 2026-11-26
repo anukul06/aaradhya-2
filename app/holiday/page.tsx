@@ -4,6 +4,7 @@ import PageShell from "../components/PageShell";
 import { EnquiryBanner, PageHero } from "../components/Editorial";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/holiday/" },
   title: "Travel Guide & Document Checklist",
   description: "Prepare for domestic and international trips with document checklists, packing essentials and airport reminders from Aaradhya Travel Services.",
 };

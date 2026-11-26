@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { experience } = await params;
   const page = experiences.find(({ slug }) => slug === experience);
-  return page ? { title: page.name, description: page.summary } : {};
+  return page ? { title: page.name, description: page.summary, alternates: { canonical: `/${page.slug}/` } } : {};
 }
 
 export default async function ExperiencePage({ params }: Props) {

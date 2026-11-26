@@ -5,9 +5,10 @@ import PageTransition from "../components/PageTransition";
 import DomesticPageClient from "./DomesticPageClient";
 
 export const metadata: Metadata = {
-  title: "Domestic Destinations — Aaradhya Travel Services",
+  title: { absolute: "Domestic Destinations — Aaradhya Travel Services" },
   description:
     "Explore India's most breathtaking destinations — from the Kerala backwaters to the golden deserts of Rajasthan. Curated domestic travel packages by Aaradhya Travel.",
+  alternates: { canonical: "/domestic/" },
 };
 
 export default function DomesticPage() {

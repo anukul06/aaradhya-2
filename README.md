@@ -24,3 +24,9 @@ Open [the local website](http://localhost:3000). Run `npm run build` to create t
 ## Design and media
 
 The supplied Aaradhya logo is used in the header and footer. Photography and the hero film are held in `public/media/`. See [media credits](MEDIA-CREDITS.md) for sources. The type scale follows the Black Tomato homepage. League Gothic and Cabin are bundled under their open licences in `public/type/`. They are the fallbacks in Black Tomato’s display and body font stacks.
+
+## Previous-site integrations
+
+- SEO title, description, keywords and icon links are carried over from `/Users/anukul/Documents/Aaradhya Travel/app/layout.tsx`. About, Blog, Contact, Domestic and International retain their original page titles and descriptions. Canonical links use the client-confirmed production domain `https://aaradhyatravel.com` and each page's own path.
+- Both enquiry forms continue posting to the original Formspree endpoint `https://formspree.io/f/meaqdogy`; no recipient or provider was replaced. The contact form also offers a direct email link if submission fails. The recipient is configured in the existing Formspree account, not in frontend code; inbox delivery still needs an owner check.
+- No Google Analytics, Google Tag Manager, Meta Pixel, Clarity, Hotjar or verification ID exists in the supplied previous project's source. The client confirmed that only SEO metadata and the Formspree connection existed; no new tracking service has been added. The original Elfsight Instagram integration is already retained.

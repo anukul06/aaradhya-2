@@ -5,9 +5,10 @@ import PageTransition from "../components/PageTransition";
 import AboutPageClient from "./AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About Us — Aaradhya Travel Services",
+  title: { absolute: "About Us — Aaradhya Travel Services" },
   description:
     "Learn about Aaradhya Travel Services — Hyderabad's premium travel agency. Our mission is to craft extraordinary journeys that inspire and transform.",
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {
