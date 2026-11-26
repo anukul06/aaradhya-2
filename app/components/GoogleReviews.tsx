@@ -19,6 +19,8 @@ const reviews = [
 
 export default function GoogleReviews() {
   const track = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
   const [interacting, setInteracting] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -42,13 +44,19 @@ export default function GoogleReviews() {
   }, []);
 
   useEffect(() => {
-    if (paused || interacting || reducedMotion) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (section.current) observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || paused || interacting || reducedMotion) return;
     const timer = window.setInterval(() => advance(), 5000);
     return () => window.clearInterval(timer);
-  }, [paused, interacting, reducedMotion]);
+  }, [visible, paused, interacting, reducedMotion]);
 
   return (
-    <section className="reviews-section section-space" aria-labelledby="google-reviews-title">
+    <section ref={section} className="reviews-section section-space" aria-labelledby="google-reviews-title">
       <div className="site-container">
         <div className="reviews-heading">
           <div>

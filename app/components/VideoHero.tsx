@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowDown } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { HeroVideo } from "../lib/hero-videos";
 
 type HeroAction = { href: string; text: string };
@@ -18,41 +18,55 @@ export default function VideoHero({ video, label, title, description, action, se
   name: string;
 }) {
   const film = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [available, setAvailable] = useState(true);
   const titleId = `${name}-hero-title`;
 
   useEffect(() => {
     const element = film.current;
     if (!element) return;
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function syncPlayback() {
-      if (!element) return;
-      if (motionPreference.matches) element.pause();
-      else {
-        const source = window.matchMedia("(max-width: 680px)").matches ? video.mobileSrc : video.src;
-        if (element.getAttribute("src") !== source) element.src = source;
-        void element.play().catch(() => {});
-      }
-    }
-    syncPlayback();
-    motionPreference.addEventListener("change", syncPlayback);
-    return () => motionPreference.removeEventListener("change", syncPlayback);
-  }, [video.src, video.mobileSrc]);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const lowBandwidth = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType || "");
+    let visible = true;
+    let ready = false;
+    let disposed = false;
 
-  function togglePlayback() {
-    const element = film.current;
-    if (!element) return;
-    if (element.paused) {
-      element.src ||= window.matchMedia("(max-width: 680px)").matches ? video.mobileSrc : video.src;
+    function syncPlayback() {
+      if (disposed || !element) return;
+      if (!ready || !visible || document.hidden || preference.matches || lowBandwidth) {
+        element.pause();
+        return;
+      }
+      const smallVideo = window.matchMedia("(max-width: 1024px)").matches || connection?.effectiveType === "3g";
+      const source = smallVideo ? video.mobileSrc : video.src;
+      if (element.getAttribute("src") !== source) element.src = source;
       void element.play().catch(() => {});
-    } else element.pause();
-  }
+    }
+
+    // Give the poster and page content their first paint before requesting video.
+    const timer = window.setTimeout(() => { ready = true; syncPlayback(); }, 200);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }, { threshold: 0 });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", syncPlayback);
+    preference.addEventListener("change", syncPlayback);
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      preference.removeEventListener("change", syncPlayback);
+      element.pause();
+      element.removeAttribute("src");
+      element.load();
+    };
+  }, [video.src, video.mobileSrc]);
 
   return (
     <section className="journey-hero video-hero" aria-labelledby={titleId} style={{ backgroundImage: `url("${video.poster}")` }}>
       <video ref={film} className="journey-film" poster={video.poster} preload="none" muted loop playsInline aria-hidden="true"
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setAvailable(false)} />
+        />
       <div className="site-container journey-inner">
         <div className="journey-copy">
           <p className="eyebrow hero-eyebrow">{label}</p>
@@ -65,7 +79,6 @@ export default function VideoHero({ video, label, title, description, action, se
         </div>
         <div className="journey-meta">
           <a className="hero-discover" href={discoverHref}><ArrowDown size={16} /> Discover more</a>
-          {available && <button type="button" className="film-toggle" onClick={togglePlayback} aria-label={`${playing ? "Pause" : "Play"} ${name} video`}>{playing ? <Pause size={17} /> : <Play size={17} />}</button>}
         </div>
       </div>
     </section>

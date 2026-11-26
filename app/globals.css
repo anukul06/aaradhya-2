@@ -329,7 +329,7 @@ section[id] { scroll-margin-top: 100px; }
 .hero-actions .button-navy { border-color: #ffffffb0; background: var(--navy-dark); }
 .hero-actions .button-navy:hover { background: #24476c; }
 .journey-meta, .film-meta { display: flex; align-items: center; }
-.journey-meta { justify-content: space-between; gap: 20px; padding-block: 15px 23px; }
+.journey-meta { justify-content: flex-end; gap: 20px; padding-block: 15px 23px; }
 .film-meta { gap: 17px; }
 .film-meta span, .hero-discover { display: flex; align-items: center; gap: 8px; font-size: 12px; }
 .hero-discover { font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -769,4 +769,8 @@ section[id] { scroll-margin-top: 100px; }
 @media (max-width: 680px) {
   .video-hero .journey-copy { padding-top: 38px; }
   .video-hero-description { font-size: 16px; margin-top: 18px; }
+}
+
+@media (max-width: 700px) {
+  .google-review-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: #f5f8faee; }
 }

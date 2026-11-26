@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 
 interface DestinationCardProps {
@@ -19,7 +18,6 @@ export default function DestinationCard({
   title,
   description,
   href,
-  index,
   onSelectPlan,
 }: DestinationCardProps) {
   const content = (
@@ -65,12 +63,7 @@ export default function DestinationCard({
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-    >
+    <div>
       {onSelectPlan ? (
         <button
           type="button"
@@ -84,6 +77,6 @@ export default function DestinationCard({
       ) : (
         content
       )}
-    </motion.div>
+    </div>
   );
 }

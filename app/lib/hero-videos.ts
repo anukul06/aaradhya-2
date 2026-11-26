@@ -2,8 +2,8 @@ export type HeroVideo = { src: string; mobileSrc: string; poster: string };
 
 function heroVideo(name: string): HeroVideo {
   return {
-    src: `/media/heroes/${name}.mp4`,
-    mobileSrc: `/media/heroes/${name}-mobile.mp4`,
+    src: `/media/heroes/${name}.mp4?v=compact-1`,
+    mobileSrc: `/media/heroes/${name}-mobile.mp4?v=compact-1`,
     poster: `/media/heroes/${name}-poster.jpg`,
   };
 }

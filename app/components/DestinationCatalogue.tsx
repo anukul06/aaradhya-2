@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import VideoHero from "./VideoHero";
 import { heroVideos } from "../lib/hero-videos";
 import { Search } from "lucide-react";
 import DestinationCard from "./DestinationCard";
 import SectionHeading from "./SectionHeading";
-import PlanCustomizationModal, { type SelectedPlanDetails } from "./PlanCustomizationModal";
+import type { SelectedPlanDetails } from "./PlanCustomizationModal";
 import { destinations, type DestinationGroup } from "../lib/destinations";
 
 import { destinationFilters, matchesDestinationFilter } from "../lib/destination-filters";
+
+const PlanCustomizationModal = dynamic(() => import("./PlanCustomizationModal"));
 
 export default function DestinationCatalogue({ group }: { group: DestinationGroup }) {
   const router = useRouter();
@@ -68,7 +71,7 @@ export default function DestinationCatalogue({ group }: { group: DestinationGrou
           {filtered.length === 0 && <div className="text-center py-12"><p>No destinations match your search.</p><button type="button" className="text-link mt-3" onClick={() => {setSearch("");setCategory("all");}}>Reset filters</button></div>}
         </div>
       </section>
-      <PlanCustomizationModal isOpen={plan !== null} onClose={() => setPlan(null)} plan={plan} />
+      {plan && <PlanCustomizationModal isOpen onClose={() => setPlan(null)} plan={plan} />}
     </main>
   );
 }
