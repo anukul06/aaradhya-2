@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageShell from "../components/PageShell";
 import { EnquiryBanner, PageHero } from "../components/Editorial";
 import { enquiryHref, experiences } from "../lib/site-content";
+import { heroVideos } from "../lib/hero-videos";
 
 type Props = { params: Promise<{ experience: string }> };
 
@@ -27,7 +28,8 @@ export default async function ExperiencePage({ params }: Props) {
 
   return (
     <PageShell overlayHeader>
-      <PageHero label={page.name} title={page.title} description={page.summary} image={page.image} alt={page.alt} action={{ href, text: "Enquire now" }} />
+      <PageHero label={page.name} title={page.title} description={page.summary} image={page.image} alt={page.alt} action={{ href, text: "Enquire now" }} name={page.slug}
+        video={page.slug === "cruise" ? heroVideos.cruise : page.slug === "charter" ? heroVideos.charter : undefined} />
       <section className="site-container section-space" aria-labelledby="planning-title">
         <div className="section-intro">
           <h2 id="planning-title">What we can plan</h2>

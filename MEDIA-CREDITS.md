@@ -33,3 +33,7 @@ The [Koh Larn aerial film and its poster](https://www.pexels.com/video/aerial-vi
 - [vietnam](https://www.pexels.com/photo/38116423/)
 - [singapore](https://www.pexels.com/photo/8176859/)
 - [dest-andaman](https://www.pexels.com/photo/36505898/)
+
+## Client-supplied hero videos — 26 November 2026
+
+The client supplied `INTERNATIONAL HERO 0.1.mp4`, `DOMESTIC HERO .mp4`, `CRUISE HERO .mp4`, and `JET HERO.mp4` for the respective page heroes. International footage is shared by Home and International. Website copies in `public/media/heroes/` are cropped to 2:1, encoded as silent H.264 MP4 for autoplay, and provided at desktop and mobile resolutions. Poster images are frames from the supplied footage. The original files in Downloads are unchanged.

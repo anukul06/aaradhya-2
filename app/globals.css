@@ -760,3 +760,13 @@ section[id] { scroll-margin-top: 100px; }
 .travel-rule-list summary { font-size: 18px; font-weight: 700; cursor: pointer; color: var(--navy); }
 .travel-rule-list details p { margin-top: 14px; max-width: 85ch; color: var(--muted); line-height: 1.7; }
 @media (max-width: 800px) { .travel-document-columns, #packing-essentials .travel-checklist { grid-template-columns: 1fr; } }
+
+.video-hero { overflow: hidden; }
+.video-hero .journey-film { object-position: center; }
+.video-hero .journey-copy { max-width: 900px; }
+.video-hero-description { margin-top: 22px; max-width: 550px; font-size: 17px; line-height: 1.6; color: #fff; }
+.video-hero :is(.hero-eyebrow, h1, .video-hero-description, .hero-discover) { text-shadow: 0 1px 8px #03142366; }
+@media (max-width: 680px) {
+  .video-hero .journey-copy { padding-top: 38px; }
+  .video-hero-description { font-size: 16px; margin-top: 18px; }
+}

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
+import VideoHero from "./VideoHero";
+import { heroVideos } from "../lib/hero-videos";
 import { Search } from "lucide-react";
 import DestinationCard from "./DestinationCard";
 import SectionHeading from "./SectionHeading";
@@ -37,15 +38,10 @@ export default function DestinationCatalogue({ group }: { group: DestinationGrou
 
   return (
     <main id="main-content" className="bg-white">
-      <section className="relative h-[55vh] min-h-[420px] overflow-hidden">
-        <Image src={domestic ? "/media/hero-taj-mahal.webp" : "/media/hero-paris.webp"} alt={domestic ? "Taj Mahal in India" : "Paris skyline"} fill priority sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75" />
-        <div className="legacy-hero-copy absolute inset-0 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto">
-          <span className="eyebrow text-amber-300 mb-3">{domestic ? "Incredible India" : "Go Global"}</span>
-          <h1 className="catalogue-title text-white">{domestic ? "Domestic Wonders" : "International Escapes"}</h1>
-          <p className="section-description text-white/80 mt-3.5 max-w-lg">{domestic ? "Discover the landscapes, living traditions and remarkable cities of India." : "Explore new cultures, coastlines and landscapes around the world."}</p>
-        </div>
-      </section>
+      <VideoHero video={domestic ? heroVideos.domestic : heroVideos.international} name={group}
+        label={domestic ? "Incredible India" : "Go Global"} title={domestic ? "Domestic Wonders" : "International Escapes"}
+        description={domestic ? "Discover the landscapes, living traditions and remarkable cities of India." : "Explore new cultures, coastlines and landscapes around the world."}
+        discoverHref={`#${group}-destinations`} />
       <section className="py-16 md:py-24 px-4 sm:px-6 bg-white" id={group+"-destinations"}>
         <div className="max-w-7xl mx-auto">
           <SectionHeading label="Our Destinations" title={domestic ? "Handpicked Indian Experiences" : "World-Class Experiences"} description={`Explore ${places.length} destinations and open a place to start shaping your own itinerary.`} />

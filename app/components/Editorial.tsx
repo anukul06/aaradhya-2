@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import VideoHero from "./VideoHero";
+import type { HeroVideo } from "../lib/hero-videos";
 
 export function PhotoCard({ href, image, alt, title, description }: {
   href: string;
@@ -25,14 +27,17 @@ export function PhotoCard({ href, image, alt, title, description }: {
   );
 }
 
-export function PageHero({ label, title, description, image, alt, action }: {
+export function PageHero({ label, title, description, image, alt, action, video, name }: {
   label: string;
   title: string;
   description: string;
   image: string;
   alt: string;
   action?: { href: string; text: string };
+  video?: HeroVideo;
+  name?: string;
 }) {
+  if (video) return <VideoHero video={video} name={name || "travel"} label={label} title={title} description={description} action={action} discoverHref="#planning-title" />;
   return (
     <section className="page-hero">
       <Image src={image} alt={alt} fill priority sizes="100vw" />
