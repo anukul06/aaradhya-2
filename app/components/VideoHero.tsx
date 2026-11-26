@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { useEffect, useRef } from "react";
+import type Hls from "hls.js";
 import type { HeroVideo } from "../lib/hero-videos";
 
 type HeroAction = { href: string; text: string };
@@ -24,22 +25,51 @@ export default function VideoHero({ video, label, title, description, action, se
     const element = film.current;
     if (!element) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const lowBandwidth = connection?.saveData || ["slow-2g", "2g"].includes(connection?.effectiveType || "");
     let visible = true;
     let ready = false;
     let disposed = false;
+    let player: Hls | undefined;
+    let setup: Promise<void> | undefined;
+    let loading = false;
+
+    function mayPlay() {
+      return !disposed && ready && visible && !document.hidden && !preference.matches;
+    }
+
+    function ensurePlayer(): Promise<void> {
+      if (setup) return setup;
+      setup = (async () => {
+        if (element!.canPlayType("application/vnd.apple.mpegurl")) {
+          element!.src = video.src;
+          return;
+        }
+        const { default: HlsPlayer } = await import("hls.js");
+        if (disposed || !HlsPlayer.isSupported()) return;
+        // One original-quality rendition; no resolution or bitrate downgrades.
+        player = new HlsPlayer({ autoStartLoad: false, maxBufferLength: 8, maxMaxBufferLength: 12, backBufferLength: 8 });
+        player.on(HlsPlayer.Events.MANIFEST_PARSED, syncPlayback);
+        player.loadSource(video.src);
+        player.attachMedia(element!);
+      })();
+      return setup;
+    }
 
     function syncPlayback() {
-      if (disposed || !element) return;
-      if (!ready || !visible || document.hidden || preference.matches || lowBandwidth) {
+      if (!element) return;
+      if (!mayPlay()) {
         element.pause();
+        player?.stopLoad();
+        loading = false;
         return;
       }
-      const smallVideo = window.matchMedia("(max-width: 1024px)").matches || connection?.effectiveType === "3g";
-      const source = smallVideo ? video.mobileSrc : video.src;
-      if (element.getAttribute("src") !== source) element.src = source;
-      void element.play().catch(() => {});
+      void ensurePlayer().then(() => {
+        if (!mayPlay()) return;
+        if (player && !loading) {
+          loading = true;
+          player.startLoad();
+        }
+        void element.play().catch(() => {});
+      }).catch(() => {});
     }
 
     // Give the poster and page content their first paint before requesting video.
@@ -57,11 +87,12 @@ export default function VideoHero({ video, label, title, description, action, se
       observer.disconnect();
       document.removeEventListener("visibilitychange", syncPlayback);
       preference.removeEventListener("change", syncPlayback);
+      player?.destroy();
       element.pause();
       element.removeAttribute("src");
       element.load();
     };
-  }, [video.src, video.mobileSrc]);
+  }, [video.src]);
 
   return (
     <section className="journey-hero video-hero" aria-labelledby={titleId} style={{ backgroundImage: `url("${video.poster}")` }}>

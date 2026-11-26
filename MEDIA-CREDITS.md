@@ -37,3 +37,8 @@ The [Koh Larn aerial film and its poster](https://www.pexels.com/video/aerial-vi
 ## Client-supplied hero videos — 26 November 2026
 
 The client supplied `INTERNATIONAL HERO 0.1.mp4`, `DOMESTIC HERO .mp4`, `CRUISE HERO .mp4`, and `JET HERO.mp4` for the respective page heroes. International footage is shared by Home and International. Website copies in `public/media/heroes/` are cropped to 2:1, encoded as silent H.264 MP4 for autoplay, and provided at desktop and mobile resolutions. Poster images are frames from the supplied footage. The original files in Downloads are unchanged.
+
+
+## Original-quality streaming — 27 November 2026
+
+Hero video playback now uses the supplied 1920 × 1080 H.264 video streams without re-encoding (`-c:v copy`). Files in `public/media/heroes/original/` contain fragmented MP4 HLS segments, with one source-quality rendition on every device. Decoded-frame SHA-256 hashes were verified against each original file. Audio is omitted for muted background playback. The 2:1 page frame crops the original footage using CSS; it does not rescale the encoded video. Previously compressed desktop/mobile MP4 variants have been removed.
